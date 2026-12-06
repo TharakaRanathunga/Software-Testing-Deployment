@@ -17,13 +17,16 @@ The ten prioritized functions above are tested in the repository's `tests/` dire
 
 ## Setup and tests
 
-The project uses Node.js 26 and Node's built-in test runner; it has no npm runtime dependencies. From the repository root, run:
+The project uses Node.js 26 and Node's built-in test runner. Install the development dependency with `npm ci`, then run either command from the repository root:
 
 ```sh
 npm test
+npm run test:coverage
 ```
 
-The GitHub Actions workflow in `.github/workflows/test.yml` runs the test command on pushes, pull requests, and manual runs.
+The coverage command uses `c8` to generate a text summary and `coverage/lcov.info`. The GitHub Actions workflow in `.github/workflows/test.yml` runs the tests with coverage and uploads the LCOV report to Coveralls on pushes, pull requests, and manual runs.
+
+One-time Coveralls setup: sign in with GitHub, authorize Coveralls, and enable `TharakaRanathunga/Software-Testing-Deployment` from the [Add Repos](https://coveralls.io/repos/new) page. The workflow uses GitHub's built-in `GITHUB_TOKEN`; no repository token needs to be added as a secret for this action.
 
 ## Known issues
 
