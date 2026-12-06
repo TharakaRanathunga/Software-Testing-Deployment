@@ -26,7 +26,7 @@ npm run test:coverage
 
 The coverage command uses `c8` to generate a text summary and `coverage/lcov.info`. The GitHub Actions workflow in `.github/workflows/test.yml` runs the tests with coverage and uploads the LCOV report to Coveralls on pushes, pull requests, and manual runs.
 
-One-time Coveralls setup: sign in with GitHub, authorize Coveralls, and enable `TharakaRanathunga/Software-Testing-Deployment` from the [Add Repos](https://coveralls.io/repos/new) page. The workflow uses GitHub's built-in `GITHUB_TOKEN`; no repository token needs to be added as a secret for this action.
+One-time Coveralls setup: sign in to Coveralls with GitHub, open `TharakaRanathunga/Software-Testing-Deployment` in Coveralls, and click **Claim** in the repository settings. The first workflow upload created a coverage report, but Coveralls reported that no user is connected to the repository yet. The workflow uses GitHub's built-in `GITHUB_TOKEN`; no repository token needs to be added as a secret for this action.
 
 ## Known issues
 
