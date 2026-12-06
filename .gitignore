@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.idea/
+*.swp
+*.swo
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Common generated files
+*.log
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
+coverage/
+bin/
+obj/
