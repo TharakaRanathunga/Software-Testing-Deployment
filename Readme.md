@@ -1,5 +1,7 @@
 # Daily Walking Distance Tracker Tests
 
+[![Coverage Status](https://coveralls.io/repos/github/TharakaRanathunga/Software-Testing-Deployment/badge.svg?branch=main)](https://coveralls.io/github/TharakaRanathunga/Software-Testing-Deployment?branch=main)
+
 ## Application
 
 The imaginary application records a person's total walking distance for each day. It validates distance entries, summarizes totals and averages, and displays the date and time associated with each record. The application itself is not implemented; its requirements guide the utility-library tests.
