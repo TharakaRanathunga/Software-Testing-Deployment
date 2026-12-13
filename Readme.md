@@ -38,7 +38,7 @@ The unit tests are split by the utilities they check:
 | `tests/walkingDistance.test.js` | `isFiniteNumber` and `inRange` for distance validation; `formatDate`, `formatTime`, `formatISO`, and `getWeekday` for date and time displays. |
 | `tests/statisticsUtils.test.js` | `sum`, `average`, `min`, and `max` for walking-distance summaries. |
 
-Running `npm test` currently reports **11 tests: 9 passing, 0 failing, and 2 TODO**. The TODO checks describe expected behavior for the known empty-input `sum` and `min` defects. They are kept visible but do not fail the test run; see the issue reports below.
+Running `npm test` currently reports **11 tests: 9 passing, 0 failing, and 2 TODO**. The TODO checks describe expected behavior for the known empty-input `sum` and `min` defects. They are kept visible but do not fail the test run; see the [issue reports](https://github.com/TharakaRanathunga/Software-Testing-Deployment/issues).
 
 ## GitHub Actions and Coveralls
 
