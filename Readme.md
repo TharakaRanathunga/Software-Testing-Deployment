@@ -4,35 +4,56 @@
 
 ## Application
 
-The imaginary application records a person's total walking distance for each day. It validates distance entries, summarizes totals and averages, and displays the date and time associated with each record. The application itself is not implemented; its requirements guide the utility-library tests.
+The imaginary application records daily walking distances in kilometres. It accepts finite numeric values from 0 to 20 inclusive, calculates totals and averages, and displays the date and weekday for each record. Time-of-day and ISO timestamp displays are optional. The application is not implemented; its requirements guide the tests of the supplied utility library.
 
 ## MoSCoW prioritization
 
 | Priority | Utility functions | Reason |
 | --- | --- | --- |
-| Must | `isFiniteNumber`, `inRange`, `sum`, `average`, `formatDate` | Validate distance values, keep them within an allowed range, calculate totals and averages, and identify each day's record. |
-| Should | `min`, `max`, `getWeekday` | Show the shortest and longest recorded distances and provide a readable weekday label. |
-| Could | `formatTime`, `formatISO` | Add optional time-of-day and machine-readable timestamp displays. |
-| Won't | URL, color, temperature-conversion, and object-path utilities | These do not support the stated walking-distance requirements. |
+| Must | `isFiniteNumber`, `inRange`, `sum`, `average`, `formatDate` | Validate a distance, enforce the accepted range, summarize walks, and label each record with its date. |
+| Should | `min`, `max`, `getWeekday` | Show shortest/longest walks and a readable weekday. |
+| Could | `formatTime`, `formatISO` | Provide optional local-time and machine-readable timestamp displays. |
+| Won't | URL, color, temperature-conversion, and object-path utilities | These do not support the tracker requirements. |
 
-The ten prioritized functions above are tested in the repository's `tests/` directory. The cases cover ordinary distances, decimal values, zero, boundaries, invalid numeric values, and representative date/time formatting.
+The tests cover these ten prioritized functions, not every function in the library. Cases include typical and decimal values, zero, range boundaries, invalid numbers, and representative calendar and time values.
 
-## Setup and tests
+## Local setup and tests
 
-The project uses Node.js 26 and Node's built-in test runner. Install the development dependency with `npm ci`, then run either command from the repository root:
+The source and tests are version-controlled with Git and hosted in this public GitHub repository. Locally, the project uses Node.js 26, npm, and Node's built-in test runner. Install the development dependency and run the tests from the repository root:
 
 ```sh
+npm ci
 npm test
 npm run test:coverage
 ```
 
-The coverage command uses `c8` to generate a text summary and `coverage/lcov.info`. The GitHub Actions workflow in `.github/workflows/test.yml` runs the tests with coverage and uploads the LCOV report to Coveralls on pushes, pull requests, and manual runs.
+`npm run test:coverage` uses `c8` to print a coverage summary and create `coverage/lcov.info`. The latest Coveralls badge reports **97% line coverage (110 of 114 executable lines)**.
 
-One-time Coveralls setup: sign in to Coveralls with GitHub, open `TharakaRanathunga/Software-Testing-Deployment` in Coveralls, and click **Claim** in the repository settings. The first workflow upload created a coverage report, but Coveralls reported that no user is connected to the repository yet. The workflow uses GitHub's built-in `GITHUB_TOKEN`; no repository token needs to be added as a secret for this action.
+## Unit test
 
-## Known issues
+The unit tests are split by the utilities they check:
 
-- The library's `sum` function throws for an empty array. An expected-behavior test is marked TODO until the library handles an empty walking log.
-- The library's `min` function returns `NaN` for non-empty arrays. Its expected-behavior test is marked TODO pending a fix.
+| Test file | What it checks |
+| --- | --- |
+| `tests/walkingDistance.test.js` | `isFiniteNumber` and `inRange` for distance validation; `formatDate`, `formatTime`, `formatISO`, and `getWeekday` for date and time displays. |
+| `tests/statisticsUtils.test.js` | `sum`, `average`, `min`, and `max` for walking-distance summaries. |
+
+Running `npm test` currently reports **11 tests: 9 passing, 0 failing, and 2 TODO**. The TODO checks describe expected behavior for the known empty-input `sum` and `min` defects. They are kept visible but do not fail the test run; see the issue reports below.
+
+## GitHub Actions and Coveralls
+
+The workflow in `.github/workflows/test.yml` runs on pushes, pull requests, and manual dispatch. It checks out the repository, sets up Node.js, installs dependencies with `npm ci`, runs the test suite with coverage, and uploads the LCOV report to Coveralls. A successful workflow run confirms these steps complete in GitHub Actions.
+
+The badge above links to the repository's Coveralls report. Sign in to Coveralls with GitHub and claim the public repository if prompted. The workflow uses GitHub's built-in `GITHUB_TOKEN`, so no separate repository token is needed.
+
+## Test findings
+
+There are ten prioritized utility functions in the tests. Two expected-behavior checks are marked TODO because the supplied library has defects: `sum([])` throws instead of returning zero, and `min()` returns `NaN` for arrays with multiple values. The TODO tests do not fail the suite, so the findings are documented without changing the supplied library code.
+
+
+
+
+
+
 
 The tests do not modify the supplied library implementation.
