@@ -4,7 +4,7 @@
 
 ## Application
 
-The imaginary application records daily walking distances in kilometres. It accepts finite numeric values from 0 to 20 inclusive, calculates totals and averages, and displays the date and weekday for each record. Time-of-day and ISO timestamp displays are optional. The application is not implemented; its requirements guide the tests of the supplied utility library.
+The assignment describes a daily walking tracker. Each record has a distance in kilometres and a date. Distances must be finite numbers from 0 to 20 inclusive. The tracker must show the total and average distance. Showing the shortest and longest walks, weekday, time, or an ISO timestamp adds useful detail, but time and ISO displays are optional. The tracker itself is not implemented; its requirements guide tests of the supplied utility library.
 
 ## MoSCoW prioritization
 
@@ -16,6 +16,24 @@ The imaginary application records daily walking distances in kilometres. It acce
 | Won't | URL, color, temperature-conversion, and object-path utilities | These do not support the tracker requirements. |
 
 The tests cover these ten prioritized functions, not every function in the library. Cases include typical and decimal values, zero, range boundaries, invalid numbers, and representative calendar and time values.
+
+## Source-file priorities
+
+The function priorities above are implemented in three source files:
+
+| File priority | Source file | Why it was selected |
+| --- | --- | --- |
+| Must | `src/validation/numberValidationUtils.js` | `isFiniteNumber` and `inRange` check that each walking distance is valid. |
+| Must | `src/math/statisticsUtils.js` | `sum` and `average` give the required summaries. `min` and `max` add the shortest and longest walks. |
+| Must | `src/dates/formatDateUtils.js` | `formatDate` labels each record with its date. The same file provides the weekday and optional time and ISO formatting functions. |
+
+The other files under `src/` were not selected because their array, collection, conversion, logic, object, string, and other utility functions do not support the tracker requirements. Other date, math, and validation files provide functions that are not needed for this application.
+
+## Approach and implementation
+
+I first described what the tracker must do, then ranked the related functions as Must, Should, Could, or Won't. The tests import the supplied functions and use Node's built-in test runner. They check normal values, decimal distances, limits, invalid inputs, and representative dates and times. The tests are kept in two files by the type of utility they cover. The supplied library code was not changed.
+
+`npm test` runs the unit tests. `npm run test:coverage` runs them through `c8` and creates the LCOV report. GitHub Actions installs the dependencies, runs the coverage command, and uploads the report to Coveralls using GitHub's built-in token. The known `sum([])` and `min()` defects are recorded as issues and their regression checks are marked TODO until the implementation is fixed.
 
 ## Local setup and tests
 
